@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Dontry</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Tela inicial -->
+  <div id="inicio">
+    <h1>Dontry</h1>
+    <p>the curiosity killed the cat...</p>
+    <button onclick="susto()">Click Here❤️</button>
+  </div>
+
+  <!-- Screamer -->
+  <div id="screamer">
+    <button id="fakeClose">✖</button>
+    <img src="scare.jpg" alt="Susto">
+  </div>
+
+  <script>
+    function susto() {
+      // fullscreen
+      document.documentElement.requestFullscreen().catch(()=>{});
+
+      // troca de tela
+      document.getElementById("inicio").style.display = "none";
+      const screamer = document.getElementById("screamer");
+      screamer.style.display = "flex";
+      screamer.classList.add("piscar");
+
+      // som
+      const audio = new Audio("scream.mp3");
+      audio.volume = 1.0;
+      audio.play();
+    }
+
+    // ALERT DO BOTÃO FAKE (AQUI ESTÁ O TEXTO)
+    document.getElementById("fakeClose").onclick = function () {
+      alert("THE FACE YOU MADE WAS HILARIOUS LOL");
+    };
+  </script>
+
+</body>
+</html>
